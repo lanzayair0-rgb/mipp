@@ -1,0 +1,128 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pregunta del 14 💘</title>
+
+<style>
+body {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  margin: 15px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#no {
+  position: absolute;
+}
+
+#mensaje {
+  font-size: 22px;
+  margin-top: 20px;
+  color: #ff4d6d;
+}
+
+/* Video escondido */
+#video {
+  display: none;
+  margin-top: 20px;
+  max-width: 90%;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>¿Quieres ser mi cita del 14? 💖</h1>
+
+  <button onclick="si()">Sí 💕</button>
+  <button id="no">No 😅</button>
+
+  <p id="mensaje"></p>
+
+  <!-- Audio y video -->
+  <audio id="musica">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <video id="video" controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+// Botón NO que se mueve
+const noBtn = document.getElementById("no");
+const mensaje = document.getElementById("mensaje");
+
+let contador = 0;
+
+// Movimiento del NO hasta 7 veces
+noBtn.addEventListener("mouseover", function() {
+  if (contador < 7) {
+    contador++;
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+});
+
+// Click en NO después de 7 veces
+noBtn.addEventListener("click", function() {
+  if (contador >= 7) {
+    mensaje.innerHTML = "💖 Gracias por decir que sí 😍";
+    reproducirMusicaYVideo();
+  } else {
+    mensaje.innerHTML = "😏 No tan rápido...";
+  }
+});
+
+// Función al presionar Sí
+function si() {
+  mensaje.innerHTML = "💘 Sabía que dirías que sí 😍";
+  reproducirMusicaYVideo();
+}
+
+// Función para reproducir música y video
+function reproducirMusicaYVideo() {
+  const musica = document.getElementById("musica");
+  const video = document.getElementById("video");
+
+  musica.play(); // reproduce tu mp3
+  video.style.display = "block"; // muestra video
+  video.play(); // reproduce video
+}
+</script>
+
+</body>
+</html>
